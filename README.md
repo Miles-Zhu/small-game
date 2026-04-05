@@ -1,210 +1,210 @@
-# 贪吃蛇小游戏项目说明
+# Snake Game Project Overview
 
-这是一个基于 `HTML + Tailwind CSS + 原生 JavaScript` 实现的单页贪吃蛇小游戏。项目结构简单，适合用来练习 DOM 操作、定时器控制、键盘交互和基础游戏逻辑。
+This is a single-page Snake game built with `HTML + Tailwind CSS + vanilla JavaScript`. The project structure is simple and well-suited for practicing DOM manipulation, timer control, keyboard interaction, and basic game logic.
 
-## 项目文件结构
+## Project Structure
 
 - `index.html`
-  页面结构与游戏界面。
+  The page structure and game interface.
 - `styles.css`
-  页面补充样式，包括背景效果和棋盘网格布局。
+  Additional page styles, including the background effects and board grid layout.
 - `script.js`
-  游戏核心逻辑，包括蛇移动、食物生成、得分计算、碰撞检测和暂停控制。
+  The core game logic, including snake movement, food generation, score calculation, collision detection, and pause control.
 
-## 功能拆解
+## Feature Breakdown
 
-### 1. 页面布局
+### 1. Page Layout
 
-页面主要分成左右两个区域：
+The page is mainly divided into two sections:
 
-- 左侧信息区
-  显示游戏标题、玩法说明、当前分数、最高分、游戏状态，以及开始和重开按钮。
-- 右侧游戏区
-  显示贪吃蛇运行的棋盘。
+- Left info panel
+  Displays the game title, gameplay instructions, current score, best score, game status, and the start and restart buttons.
+- Right game area
+  Displays the Snake game board.
 
-页面整体使用了 Tailwind CSS 做基础布局和视觉风格，例如：
+The overall page uses Tailwind CSS for the base layout and visual style, including:
 
-- 卡片式容器
-- 半透明面板
-- 渐变背景氛围
-- 按钮和分数模块的样式
+- Card-style containers
+- Semi-transparent panels
+- A gradient background atmosphere
+- Styled buttons and score modules
 
-## 2. 棋盘系统
+## 2. Board System
 
-游戏棋盘是一个 `20 x 20` 的网格。
+The game board is a `20 x 20` grid.
 
-在 `script.js` 中：
+In `script.js`:
 
 - `boardSize = 20`
-  定义棋盘大小。
+  Defines the board size.
 - `createCell()`
-  动态创建每一个格子节点。
+  Dynamically creates each grid cell.
 - `cells`
-  保存全部格子元素，总数为 `400` 个。
+  Stores all cell elements, for a total of `400`.
 - `getIndex(x, y)`
-  将二维坐标转换为一维数组索引，方便找到对应格子。
+  Converts 2D coordinates into a 1D array index so the corresponding cell can be found easily.
 
-在 `styles.css` 中：
+In `styles.css`:
 
 - `.board-grid`
-  使用 CSS Grid 把棋盘渲染成固定的 `20 x 20` 网格。
+  Uses CSS Grid to render the board as a fixed `20 x 20` layout.
 
-## 3. 蛇的初始化与移动
+## 3. Snake Initialization and Movement
 
-游戏开始前会初始化蛇的位置和方向：
+Before the game starts, the snake's position and direction are initialized:
 
-- 蛇初始长度为 3 节
-- 初始位置在棋盘中间附近
-- 默认向右移动
+- The snake starts with a length of 3
+- Its initial position is near the center of the board
+- It moves to the right by default
 
-相关逻辑：
+Related logic:
 
 - `initializeGame()`
-  重置蛇、方向、分数、状态，并生成食物。
+  Resets the snake, direction, score, and state, then generates food.
 - `tick()`
-  每一帧执行一次游戏更新：
-  - 读取下一步方向
-  - 计算新的蛇头位置
-  - 判断是否撞墙或撞到自己
-  - 吃到食物则加分并增长
-  - 没吃到则删除尾巴，保持长度
+  Runs one game update per frame:
+  - Reads the next movement direction
+  - Calculates the new head position
+  - Checks for wall collisions or self-collisions
+  - Adds score and grows the snake if food is eaten
+  - Removes the tail if no food is eaten, keeping the length unchanged
 
-## 4. 食物生成机制
+## 4. Food Generation
 
-食物会随机出现在棋盘中的某个空白位置。
+Food appears randomly in an empty position on the board.
 
-相关逻辑：
+Related logic:
 
 - `randomPosition()`
-  随机生成一个坐标。
+  Generates a random coordinate.
 - `placeFood()`
-  如果随机到蛇身位置，就继续重新生成，直到找到空位为止。
+  If the random position lands on the snake's body, it keeps generating a new position until an empty cell is found.
 
-这样可以保证食物不会刷在蛇身上。
+This ensures food never spawns on the snake.
 
-## 5. 渲染机制
+## 5. Rendering Mechanism
 
-游戏画面不是通过 `canvas` 绘制，而是通过修改网格中每个 `div` 的 class 来实现。
+The game is not rendered with `canvas`. Instead, it works by changing the classes of each `div` in the grid.
 
-相关逻辑：
+Related logic:
 
 - `render()`
-  负责每次刷新画面：
-  - 先把全部格子重置为默认颜色
-  - 给蛇头添加更亮的样式
-  - 给蛇身添加绿色样式
-  - 给食物添加红色圆点样式
+  Handles refreshing the board each frame:
+  - Resets all cells to the default color first
+  - Applies a brighter style to the snake head
+  - Applies a green style to the snake body
+  - Applies a red dot style to the food
 
-这种写法直观，适合初学阶段理解游戏渲染流程。
+This approach is intuitive and helpful for beginners learning how game rendering works.
 
-## 6. 分数与最高分
+## 6. Score and Best Score
 
-每吃到一个食物会加 `10` 分。
+Each food item increases the score by `10`.
 
-相关逻辑：
+Related logic:
 
 - `score`
-  当前分数。
+  The current score.
 - `bestScore`
-  历史最高分。
+  The highest score achieved so far.
 - `updateScore()`
-  更新当前分数，并在超过最高分时同步写入 `localStorage`。
+  Updates the current score and writes it to `localStorage` when a new best score is reached.
 - `bestStorageKey = "snake-best-score"`
-  本地存储键名，用于页面刷新后保留最高分。
+  The local storage key used to preserve the best score after page refreshes.
 
-## 7. 游戏状态控制
+## 7. Game State Control
 
-项目中维护了几个关键状态：
+The project maintains several key state variables:
 
 - `isRunning`
-  是否正在运行。
+  Whether the game is currently running.
 - `isPaused`
-  是否处于暂停状态。
+  Whether the game is currently paused.
 - `gameLoop`
-  定时器句柄，用于控制游戏循环。
+  The timer handle used to control the game loop.
 
-相关逻辑：
+Related logic:
 
 - `startGame()`
-  启动游戏循环，并把状态改为“进行中”。
+  Starts the game loop and changes the state to "running."
 - `resetGame(autoStart = false)`
-  重置游戏，可选择是否自动开始。
+  Resets the game, with an option to start automatically.
 - `togglePause()`
-  在暂停和继续之间切换。
+  Switches between paused and resumed.
 - `gameOver()`
-  游戏结束时停止定时器并更新状态文字。
+  Stops the timer and updates the status text when the game ends.
 
-## 8. 用户交互方式
+## 8. User Interaction
 
-支持键盘和按钮两种操作方式。
+The game supports both keyboard and button controls.
 
-### 键盘控制
+### Keyboard Controls
 
-- `方向键` 或 `WASD`
-  控制蛇移动方向。
-- `空格键`
-  暂停或继续游戏。
+- `Arrow keys` or `WASD`
+  Control the snake's movement direction.
+- `Space`
+  Pause or resume the game.
 
-相关逻辑：
+Related logic:
 
 - `document.addEventListener("keydown", ...)`
-  统一监听用户键盘输入。
+  Listens for all keyboard input in one place.
 - `setDirection(x, y)`
-  更新蛇下一步的移动方向，并阻止直接反向移动。
+  Updates the snake's next movement direction and prevents direct reversal.
 
-“禁止反向移动”是贪吃蛇的关键规则之一，避免蛇头直接转回撞上自己。
+"No direct reverse movement" is one of the core Snake rules, preventing the head from instantly turning back into its own body.
 
-### 按钮控制
+### Button Controls
 
-- `开始游戏`
-  点击后启动游戏。
-- `重新开始`
-  重置并立即开始新一局。
+- `Start Game`
+  Starts the game when clicked.
+- `Restart`
+  Resets the game and immediately starts a new round.
 
-## 9. 碰撞检测
+## 9. Collision Detection
 
-每次移动时都会检查两类失败条件：
+Each movement checks for two failure conditions:
 
-- 撞墙
-  蛇头超出棋盘边界。
-- 撞到自己
-  新蛇头坐标与蛇身任意一节重合。
+- Hitting the wall
+  The snake head moves beyond the board boundary.
+- Hitting itself
+  The new head position overlaps with any part of the snake's body.
 
-如果触发任一条件，就会执行 `gameOver()`，结束当前游戏。
+If either condition is triggered, `gameOver()` runs and the current game ends.
 
-## 10. 样式特点
+## 10. Styling Highlights
 
-这个项目除了实现功能外，也做了基础视觉包装：
+In addition to the gameplay itself, the project includes some basic visual polish:
 
-- 深色背景配合绿色、青色高亮
-- 使用径向渐变做背景氛围
-- 棋盘容器和信息面板有圆角、阴影和半透明效果
-- 蛇头和食物带有发光感，增强游戏反馈
+- A dark background with green and cyan highlights
+- Radial gradients used to build atmosphere
+- Rounded corners, shadows, and semi-transparent effects for the board and info panel
+- A glowing effect on the snake head and food to improve feedback
 
-## 适合学习的知识点
+## Topics This Project Helps You Learn
 
-这个项目适合拿来练习以下前端基础：
+This project is a good fit for practicing the following frontend basics:
 
-- HTML 页面结构拆分
-- CSS Grid 网格布局
-- Tailwind CSS 基础使用
-- JavaScript 定时器 `setInterval`
-- DOM 元素批量创建与更新
-- 键盘事件监听
-- 本地存储 `localStorage`
-- 基础状态管理与游戏循环思路
+- HTML page structure
+- CSS Grid layout
+- Basic Tailwind CSS usage
+- JavaScript timers with `setInterval`
+- Batch creation and updating of DOM elements
+- Keyboard event listeners
+- Local storage with `localStorage`
+- Basic state management and game loop design
 
-## 可继续扩展的方向
+## Possible Extensions
 
-如果后续想继续完善这个项目，可以考虑增加这些功能：
+If you want to keep improving the project, here are a few ideas:
 
-- 难度选择，例如速度越来越快
-- 游戏开始前倒计时
-- 移动端触控按钮
-- 音效和吃到食物的动画
-- 支持穿墙模式
-- 排行榜或更多历史记录
+- Difficulty options, such as increasing speed over time
+- A countdown before the game starts
+- Touch controls for mobile devices
+- Sound effects and food-eating animations
+- A wall-pass mode
+- A leaderboard or more historical records
 
-## 总结
+## Summary
 
-这是一个结构清晰、功能完整的小型前端练习项目。它通过较少的文件实现了一个完整可玩的贪吃蛇游戏，适合用来学习“页面搭建 + 样式组织 + 交互逻辑 + 状态更新”的完整前端开发流程。
+This is a small but complete frontend practice project with a clear structure and full gameplay functionality. With only a few files, it implements a fully playable Snake game and is well-suited for learning the complete frontend workflow of page structure, styling, interaction logic, and state updates.
